@@ -1,0 +1,26 @@
+<div class="login-container">
+  <h1>E-commerce Product Management System</h1>
+  <form (ngSubmit)="login()" #loginForm="ngForm">
+    <div class="form-row">
+      <label for="username"><b>UserName</b></label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        [(ngModel)]="model.username"
+        required
+      />
+    </div>
+    <div class="form-row">
+      <label for="password"><b>Password</b></label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        [(ngModel)]="model.password"
+        required
+      />
+    </div>
+    <button type="submit" [disabled]="!loginForm.form.valid">Login</button>
+  </form>
+</div>

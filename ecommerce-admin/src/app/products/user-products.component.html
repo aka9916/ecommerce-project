@@ -1,0 +1,24 @@
+<div class="user-products-layout">
+  <button class="logout-btn" (click)="logout()">Logout</button>
+  <h1 class="page-title">E-commerce Product Management System</h1>
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Stock</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.name }}</td>
+        <td>
+          <span class="status available">Available</span>
+        </td>
+        <td>{{ product.stockQuantity }}</td>
+        <td>₹{{ product.price | number:'1.0-2' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

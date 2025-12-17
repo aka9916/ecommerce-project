@@ -1,0 +1,78 @@
+<div class="admin-layout">
+  <main class="main-content">
+    <button class="logout-btn" (click)="logout()">Logout</button>
+    <h1 class="page-title">E-commerce Product Management System</h1>
+    <div class="top-bar">
+      <input type="text" placeholder="Search for Product" />
+      <select [(ngModel)]="selectedCategoryId" (change)="onFilterChange()">
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+      </select>
+      <select [(ngModel)]="selectedProductId" (change)="onFilterChange()">
+        <option value="">All Products</option>
+        <option *ngFor="let product of products" [value]="product.id">{{ product.name }}</option>
+      </select>
+      <button class="create-btn" (click)="onCreateProductClick()">Create Product</button>
+    </div>
+
+    <!-- Product Form Modal (Add/Edit) -->
+    <div *ngIf="showProductForm" class="modal">
+      <div class="modal-content stylish-form">
+        <h2>{{ isEditMode ? 'Edit Product' : 'Add Product' }}</h2>
+        <form (ngSubmit)="onProductFormSubmit()" #productForm="ngForm">
+          <div class="form-row">
+            <label>Name:</label>
+            <input type="text" [(ngModel)]="formProduct.name" name="name" required />
+            <label>Description:</label>
+            <input type="text" [(ngModel)]="formProduct.description" name="description" />
+            <label>SKU:</label>
+            <input type="text" [(ngModel)]="formProduct.sku" name="sku" required />
+          </div>
+          <div class="form-row">
+            <label>Price:</label>
+            <input type="number" [(ngModel)]="formProduct.price" name="price" required />
+            <label>Stock Quantity:</label>
+            <input type="number" [(ngModel)]="formProduct.stockQuantity" name="stockQuantity" required />
+            <label>Category:</label>
+            <select [(ngModel)]="formProduct.categoryId" name="categoryId" required>
+              <option value="">Select</option>
+              <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" [disabled]="!productForm.form.valid">{{ isEditMode ? 'Save' : 'Add' }}</button>
+            <button type="button" (click)="onCancelProductForm()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Stock</th>
+          <th>Price</th>
+          <th class="actions-cell">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of filteredProducts">
+          <td>{{ product.name }}</td>
+          <td>
+            <span class="status" [ngClass]="{'available': product.isActive, 'disabled': !product.isActive}">
+              {{ product.isActive ? 'Available' : 'Disabled' }}
+            </span>
+          </td>
+          <td>{{ product.stockQuantity }}</td>
+          <td>₹{{ product.price | number:'1.0-2' }}</td>
+          <td class="actions-cell">
+            <button class="edit-btn" (click)="onEditProduct(product)">Edit</button>
+            <button class="delete-btn" (click)="onDeleteProduct(product.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</div>
